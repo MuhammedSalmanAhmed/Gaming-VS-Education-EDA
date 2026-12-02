@@ -4,28 +4,29 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 
-# Page configuration
 st.set_page_config(
     page_title="Student Gaming Analytics",
     page_icon="🎮",
     layout="wide"
 )
 
-# Load dataset
-@st.cache_data
-def load_data():
-    return pd.read_csv("Gaming_Academic_Performance_cleaned.csv")
-
-df = load_data()
-
-# Dashboard title
+# Display title immediately
 st.title("🎮 Student Gaming & Academic Performance Dashboard")
-st.markdown(
-    "Explore the relationship between student gaming habits, "
-    "lifestyle factors, and academic performance."
-)
 
-st.divider()
+st.write("Initializing dashboard...")
+
+# Load dataset
+try:
+    with st.spinner("Loading student dataset..."):
+        df = pd.read_csv("Gaming_Academic_Performance_cleaned.csv")
+
+    st.success(f"Dataset loaded successfully: {len(df):,} records")
+
+except Exception as e:
+    st.error(f"Dataset loading failed: {e}")
+    st.stop()
+
+st.write("Dashboard initialized successfully!")
 
 # Sidebar filters
 st.sidebar.header("Dashboard Filters")
